@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build, axiom audit, course check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build examples, exercises and solutions
+        run: |
+          lake build 2>&1 | tee build.log
+          test "${PIPESTATUS[0]}" -eq 0
+
+      - name: No sorry outside Exercises/
+        run: |
+          if grep -E "^(warning|error): (\./)?(NoSorry|Solutions|scripts)/.*declaration uses .sorry." build.log; then
+            echo "::error::sorry found outside Exercises/"
+            exit 1
+          fi
+          if grep -rn --include=*.lean -E "\bsorry\b" NoSorry Solutions NoSorry.lean Solutions.lean; then
+            echo "::error::sorry found outside Exercises/"
+            exit 1
+          fi
+
+      - name: Axiom audit
+        run: lake env lean scripts/AxiomAudit.lean
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Course check (snippets, links, #eval comments)
+        run: python3 scripts/check_course.py

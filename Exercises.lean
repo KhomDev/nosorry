@@ -1,0 +1,9 @@
+import Exercises.M01
+import Exercises.M02
+import Exercises.M03
+import Exercises.M04
+import Exercises.M05
+import Exercises.M06
+import Exercises.M07
+import Exercises.M08
+import Exercises.M10Capstone

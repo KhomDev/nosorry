@@ -1,0 +1,12 @@
+name = "nosorry"
+version = "0.1.0"
+defaultTargets = ["NoSorry", "Exercises", "Solutions"]
+
+[[lean_lib]]
+name = "NoSorry"
+
+[[lean_lib]]
+name = "Exercises"
+
+[[lean_lib]]
+name = "Solutions"
