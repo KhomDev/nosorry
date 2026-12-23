@@ -7,8 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/KhomDev/nosorry/actions/workflows/ci.yml"><img src="https://github.com/KhomDev/nosorry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue" alt="Code: MIT"></a>
-  <a href="./LICENSE-CONTENT"><img src="https://img.shields.io/badge/text-CC%20BY%204.0-lightgrey" alt="Text: CC BY 4.0"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-blue" alt="License: MITNC-1.0"></a>
   <img src="https://img.shields.io/badge/Lean-v4.37.1-informative" alt="Lean v4.37.1">
 </p>
 
@@ -104,8 +103,9 @@ Finished the capstone? Open an issue with a link to your repository.
 
 ## License
 
-- **Course text** (the `.md` files in `course/` and this README): [CC BY 4.0](./LICENSE-CONTENT). Share and adapt with attribution.
-- **Code** (Lean files, scripts and workflows): [MIT](./LICENSE).
+Code and course text are both under the **MIT + NO CLAUDE License (MITNC-1.0)**: [LICENSE](./LICENSE) for the code, [LICENSE-CONTENT](./LICENSE-CONTENT) for the text. The two files have the same terms.
+
+You may use, change, share and sell the work if you keep the copyright and license notices. The license grants no rights to Anthropic, PBC, its affiliates or the systems they operate for their own benefit; Section 2 has the exact definition. This summary is not the license: the license files are what counts.
 
 ## Disclaimer
 
