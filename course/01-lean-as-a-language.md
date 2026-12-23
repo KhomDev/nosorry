@@ -147,7 +147,7 @@ def replay (bal : Nat) : List Action → Nat
 
 `replay` is a tiny state machine: a start state plus a list of transactions. Module [07](./07-traces-and-reentrancy.md) grows it into a model of every possible transaction sequence.
 
-**Termination is not decoration.** Lean accepts `replay` because the list gets shorter on every call. A function Lean cannot prove terminating is rejected (or must be marked `partial`, which makes it useless in proofs). On chain, the matching concern is gas: a loop that terminates can still be too long to run. Lean checks the first, not the second.
+**Termination is not decoration.** Lean accepts `replay` because the list gets shorter on every call. A function Lean cannot prove terminating is rejected (or must be marked `partial`, which makes it useless in proofs). [01b.7](./01b-lean-syntax-in-depth.md#1b7-recursion-and-termination) shows how to supply the proof yourself. On chain, the matching concern is gas: a loop that terminates can still be too long to run. Lean checks the first, not the second.
 
 ## 1.6 Failure as a value: Option and Except
 
@@ -176,7 +176,7 @@ def withdrawTwice (bal a b : Nat) : Except String Nat := do
 #eval withdrawTwice 100 80 50    -- Except.error "insufficient balance"
 ```
 
-Read `let bal ← withdraw bal a` as "run `withdraw`; if it reverted, stop here and return that revert; otherwise call the result `bal`". There is no way to use a value from a call that reverted. In Solidity, a low-level `call` that returns `false` is exactly such a value, and forgetting to check it is a real bug class; in Lean you cannot forget.
+Read `let bal ← withdraw bal a` as "run `withdraw`; if it reverted, stop here and return that revert; otherwise call the result `bal`". There is no way to use a value from a call that reverted. ([01b.10](./01b-lean-syntax-in-depth.md#1b10-do-notation-desugared) shows what `do` expands to.) In Solidity, a low-level `call` that returns `false` is exactly such a value, and forgetting to check it is a real bug class; in Lean you cannot forget.
 
 ## 1.7 Functions as mappings
 
@@ -339,4 +339,4 @@ Define `step (bal : Nat) : Tx → Except String Nat`, where `burn` reverts with 
 
 ---
 
-Previous: [00 · Start here](./00-start-here.md) · Next: [02 · Propositions as types](./02-propositions-as-types.md)
+Previous: [00 · Start here](./00-start-here.md) · Next: [01b · Lean syntax in depth](./01b-lean-syntax-in-depth.md), or skip ahead to [02 · Propositions as types](./02-propositions-as-types.md)

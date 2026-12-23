@@ -117,7 +117,7 @@ theorem transferOwnership_post {s s' : OwnedCounter} {ctx : Ctx} {n : Address}
   next => simp at h
 ```
 
-The proof pattern is always the same: unfold, split on each `require`, close the revert branches with `simp at h`, and in the success branch turn `h` into an equation for the new state.
+These statements have a theory, Hoare logic, which [04b](./04b-program-logic.md) develops. The proof pattern is always the same: unfold, split on each `require`, close the revert branches with `simp at h`, and in the success branch turn `h` into an equation for the new state.
 
 ## 4.3 Worked contract 2: a bank with ETH
 
@@ -429,4 +429,4 @@ theorem refund_spec {s s' : Crowdfund} {ctx : Ctx} {paid : Nat}
 
 ---
 
-Previous: [03 · The tactic toolkit](./03-tactics.md) · Next: [05 · ERC-20 invariants](./05-erc20-invariants.md)
+Previous: [03 · The tactic toolkit](./03-tactics.md) · Next: [04b · Program logic](./04b-program-logic.md), or skip ahead to [05 · ERC-20 invariants](./05-erc20-invariants.md)

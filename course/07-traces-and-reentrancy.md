@@ -367,4 +367,4 @@ Explain why the revert is the guard *working*.
 
 ---
 
-Previous: [06 · Overflow and rounding](./06-overflow-and-rounding.md) · Next: [08 · Real incidents, formally](./08-real-incidents.md)
+Previous: [06 · Overflow and rounding](./06-overflow-and-rounding.md) · Next: [07b · The theory of verification](./07b-verification-theory.md), or skip ahead to [08 · Real incidents, formally](./08-real-incidents.md)

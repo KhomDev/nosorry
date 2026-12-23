@@ -68,11 +68,27 @@ next hc => simp at h; subst h; …   -- success branch: hc is the require condit
 next    => simp at h               -- revert branch: .error _ = .ok _ is impossible
 ```
 
+## Recursion, programs and system proofs
+
+| Situation | Use | Notes |
+| --- | --- | --- |
+| Lean cannot see that a recursion ends | `termination_by measure`, `decreasing_by omega` | Name the branch condition with `if h : …` [01b] |
+| `rfl` fails on a function that evaluates correctly | `simp [f]` or `unfold f` | Well-founded recursion does not unfold by `rfl` [01b] |
+| `h : (x >>= f) = .ok b` | `bind_ok_iff.mp h` | Names the intermediate value of a `do` step [01b] |
+| `h : Even 3`, or any impossible derivation | `cases h` | Inversion: no rule fits, so the goal closes [02b] |
+| A cast `▸` in the goal | restate with plain types | Or make the equation hold by computation [02b] |
+| A triple `{P} c {Q}` | rewrite to `wlp`, `simp` the equations, `omega` | [04b] |
+| A loop | an invariant (start, step, end) and a variant | [04b] |
+| A `do` program with a spec in `Std.WP` | `vcgen [f]`, with `invariants` for loops | Experimental in Lean 4.37 [04b] |
+| A true invariant whose step fails | strengthen it until the bad state is excluded | [07b] |
+
 ## Checking your trust base
 
 | Command | What it shows |
 | --- | --- |
 | `#print axioms thm` | Every axiom `thm` depends on [02, 05] |
 | `lake env lean scripts/AxiomAudit.lean` | The same, for every theorem in the repository [00] |
+| `lake env leanchecker NoSorry.M05` | Replays a compiled module through the kernel; no output means it passed [02b] |
+| `#check @thm` | The full statement, with every implicit argument [01b] |
 | `#check e` | The type of `e` |
 | `#eval e` | Run `e` [01] |

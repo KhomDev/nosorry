@@ -5,8 +5,9 @@ Thanks for helping make No Sorry better. Corrections, clearer explanations, shor
 ## Ground rules
 
 - **Cite your source.** For incidents, link a post-mortem, CVE or security-firm analysis; for tools, the repository, paper or release note. Tag the claim **[Certain]**, **[Likely]** or **[Guessing]** as described in [00 · Start here](./course/00-start-here.md#how-to-read-the-confidence-tags). Unsourced dollar figures or dates won't be merged; where sources disagree, give the range.
-- **Code lives in Lean files, not in Markdown.** Every ` ```lean ` block in `course/` must appear, line for line, in the compiled file of the same module (`NoSorry/MNN.lean`, `Exercises/MNN*.lean` or `Solutions/MNN.lean`). Write the code there first, build it, then copy it into the text. Blocks that are not Lean (Solidity, goal states) use another tag. Appendices contain no ` ```lean ` blocks.
+- **Code lives in Lean files, not in Markdown.** Every ` ```lean ` block in `course/` must appear, line for line, in the compiled file of the same module (`NoSorry/MNN.lean`, `Exercises/MNN*.lean` or `Solutions/MNN.lean`; deep dives use `M01b` and so on). Write the code there first, build it, then copy it into the text. Blocks that are not Lean (Solidity, goal states) use another tag. Appendices contain no ` ```lean ` blocks.
 - **`#eval` comments are tests.** A line like `#eval f 3   -- 7` must print `7`. The checker compares them.
+- **Error messages are tests too.** Put a quoted Lean error under `#guard_msgs`, so the build fails when a new Lean version changes it.
 - **No `sorry` outside `Exercises/`.** Examples and solutions must be complete. If a proof needs an axiom beyond `propext`, `Classical.choice` and `Quot.sound` (for example through `bv_decide`), say so in the text.
 - **Models are small on purpose.** An incident model keeps the mechanism and drops everything else. Say what it leaves out.
 - **Be kind.** Assume good faith in reviews and issues.
