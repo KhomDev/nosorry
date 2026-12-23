@@ -64,7 +64,7 @@ Worked solutions, with the reasoning written out, are in [`course/solutions/`](.
 
 | Path | What it holds |
 | --- | --- |
-| `course/NN-*.md` | The text of module NN |
+| `course/NN-*.md` | The text of module NN; `NNb` is the deep dive that follows it |
 | `NoSorry/MNN.lean` | Every worked example of module NN, compiled |
 | `Exercises/MNN.lean` | The exercises of module NN, each with `sorry` |
 | `Solutions/MNN.lean` | Reference solutions, compiled with no `sorry` |
@@ -76,17 +76,23 @@ Each module lives in its own namespace (`NoSorry.M05`, `Exercises.M05`, `Solutio
 
 ## Roadmap
 
-Ten modules take you from zero to verifying a lending pool, in about 70–90 hours of focused work. Do them in order.
+Ten core modules take you from zero to verifying a lending pool, in about 70–90 hours of focused work. Do them in order.
+
+Four deep dives, marked **b**, add the theory: about 25 more hours. The core path does not depend on them. Read each one after its core module if you like to know why things work, or come back later. If you plan to put proofs into client reports, do not skip [07b](./07b-verification-theory.md).
 
 | # | Module | You will be able to | Hours |
 | --- | --- | --- | --- |
 | 01 | [Lean as a programming language](./01-lean-as-a-language.md) | Write and run functions, structures, inductive types and folds | 6–8 |
+| 01b | [Lean syntax in depth](./01b-lean-syntax-in-depth.md) | Read any Lean file: binders, precedence, termination, type classes, monad stacks, custom notation, error messages | 5–7 |
 | 02 | [Propositions as types](./02-propositions-as-types.md) | Read and write logical statements; prove them by hand; turn a failed guarantee into an exploit | 8–10 |
+| 02b | [Type theory: the foundation](./02b-type-theory.md) | Explain what the kernel checks: universes, recursors, the two equalities, the three axioms, quotients | 6–8 |
 | 03 | [The tactic toolkit](./03-tactics.md) | Use `simp`, `omega`, `split`, `induction`, `funext` fluently; prove loop invariants | 8–10 |
 | 04 | [Modeling contracts](./04-modeling-contracts.md) | Turn Solidity state, calls, modifiers, events and reverts into Lean | 6–8 |
+| 04b | [Program logic](./04b-program-logic.md) | Use Hoare triples and weakest preconditions, compute a missing `require`, verify loops, apply the frame rule | 6–8 |
 | 05 | [ERC-20 invariants](./05-erc20-invariants.md) | Prove a token conserves supply; catch a self-transfer bug, the approve race and fee-on-transfer insolvency | 8–10 |
 | 06 | [Overflow and rounding](./06-overflow-and-rounding.md) | Prove overflow freedom, rounding direction, safe downcasts and signed edge cases | 8–10 |
 | 07 | [Traces and reentrancy](./07-traces-and-reentrancy.md) | Prove invariants over every transaction sequence; model reentrancy, read-only reentrancy and slippage | 8–10 |
+| 07b | [The theory of verification](./07b-verification-theory.md) | Tell safety from liveness, prove refinement, compare runs, judge what each kind of tool can claim, test a specification | 6–8 |
 | 08 | [Real incidents, formally](./08-real-incidents.md) | Rebuild seven real exploits as Lean models, each with a kernel-checked PoC and a fix theorem | 6–8 |
 | 09 | [The real ecosystem](./09-real-ecosystem.md) | Read EVMYulLean, Verity, Blanc/Jaune and Aeneas; read a trust base; place Lean in an audit | 4–6 |
 | 10 | [Capstone: a lending pool](./10-capstone.md) | Specify and verify a small lending pool on your own | 10+ |

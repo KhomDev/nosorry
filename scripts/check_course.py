@@ -14,9 +14,11 @@
 Run from the repository root after `lake build`:  python scripts/check_course.py
 """
 import json
+import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,13 +31,15 @@ def normalize(text: str) -> str:
 
 
 def module_of(md: Path) -> str | None:
-    m = re.match(r"(\d\d)-", md.name)
+    m = re.match(r"(\d\d[a-z]?)-", md.name)
     return m.group(1) if m else None
 
 
 def lean_sources(mod: str) -> str:
     files = [ROOT / "NoSorry" / f"M{mod}.lean", ROOT / "Solutions" / f"M{mod}.lean"]
-    files += sorted((ROOT / "Exercises").glob(f"M{mod}*.lean"))
+    # M10 also covers M10Capstone, but M01 must not pick up the deep dive M01b
+    files += sorted(f for f in (ROOT / "Exercises").glob(f"M{mod}*.lean")
+                    if not re.match(r"[a-z]", f.stem[len(mod) + 1:]))
     return "\n".join(normalize(f.read_text(encoding="utf-8")) for f in files if f.exists())
 
 
@@ -69,16 +73,23 @@ def matches(expected: str, actual: str) -> bool:
     return expected.startswith(actual) and expected[len(actual)] in " ,:;"
 
 
+def run_lean(f: Path) -> str:
+    out = subprocess.run(["lake", "env", "lean", "--json", f.relative_to(ROOT).as_posix()],
+                         cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    return out.stdout
+
+
 def check_evals() -> list[str]:
     errors = []
     count = 0
     files = sorted((ROOT / "NoSorry").glob("M*.lean")) + sorted((ROOT / "Solutions").glob("M*.lean"))
-    for f in files:
+    # each file is an independent Lean process; four at a time keeps memory in check
+    with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        outputs = list(pool.map(run_lean, files))
+    for f, stdout in zip(files, outputs):
         rel = f.relative_to(ROOT).as_posix()
-        out = subprocess.run(["lake", "env", "lean", "--json", rel], cwd=ROOT,
-                             capture_output=True, text=True, encoding="utf-8")
         infos = {}
-        for line in out.stdout.splitlines():
+        for line in stdout.splitlines():
             if not line.startswith("{"):
                 continue
             msg = json.loads(line)

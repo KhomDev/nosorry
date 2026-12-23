@@ -10,7 +10,7 @@ Code: [`NoSorry/M02.lean`](../NoSorry/M02.lean) · Exercises: [`Exercises/M02.le
 
 ---
 
-In Lean a statement is a type, and a proof of the statement is a value of that type. Checking a proof is the same job as type-checking a program. Once that idea clicks, every logical connective becomes a programming construct you already know from Module 01. This correspondence has a name, *Curry–Howard*, and it is the reason a small kernel can check enormous proofs: the kernel only ever type-checks.
+In Lean a statement is a type, and a proof of the statement is a value of that type. Checking a proof is the same job as type-checking a program. Once that idea clicks, every logical connective becomes a programming construct you already know from Module 01. This correspondence has a name, *Curry–Howard*, and it is the reason a small kernel can check enormous proofs: the kernel only ever type-checks. The full story, from universes to the three axioms, is in [02b](./02b-type-theory.md).
 
 ## 2.1 Prop versus Bool
 
@@ -278,4 +278,4 @@ theorem canWithdraw_iff (bal amt : Nat) : canWithdraw bal amt = true ↔ amt ≤
 
 ---
 
-Previous: [01 · Lean as a programming language](./01-lean-as-a-language.md) · Next: [03 · The tactic toolkit](./03-tactics.md)
+Previous: [01 · Lean as a programming language](./01-lean-as-a-language.md) · Next: [02b · Type theory](./02b-type-theory.md), or skip ahead to [03 · The tactic toolkit](./03-tactics.md)

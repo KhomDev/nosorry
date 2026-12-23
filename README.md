@@ -33,15 +33,21 @@ flowchart LR
 | --- | --- | --- | --- |
 | 00 | [Start here](./course/00-start-here.md) | Install Lean, read the repository, know what a proof does and does not buy you | 1 |
 | 01 | [Lean as a programming language](./course/01-lean-as-a-language.md) | Write and run functions, structures, inductive types, folds and fixed-width integers | 6–8 |
+| 01b | [Lean syntax in depth](./course/01b-lean-syntax-in-depth.md) | Read any Lean file: binders, precedence, termination, type classes, monad stacks, custom notation, error messages | 5–7 |
 | 02 | [Propositions as types](./course/02-propositions-as-types.md) | Read and write logical statements, prove them by hand, refute a false guarantee | 8–10 |
+| 02b | [Type theory: the foundation](./course/02b-type-theory.md) | Explain what the kernel checks: universes, recursors, the two equalities, the three axioms, quotients | 6–8 |
 | 03 | [The tactic toolkit](./course/03-tactics.md) | Use `simp`, `omega`, `split`, `induction`, `funext`; prove loop invariants | 8–10 |
 | 04 | [Modeling contracts](./course/04-modeling-contracts.md) | Turn Solidity state, calls, modifiers, events and reverts into Lean | 6–8 |
+| 04b | [Program logic](./course/04b-program-logic.md) | Use Hoare triples and weakest preconditions, compute a missing `require`, verify loops, apply the frame rule | 6–8 |
 | 05 | [ERC-20 invariants](./course/05-erc20-invariants.md) | Prove supply conservation; catch a self-transfer bug, the approve race and fee-on-transfer insolvency | 8–10 |
 | 06 | [Overflow and rounding](./course/06-overflow-and-rounding.md) | Prove overflow freedom, rounding direction, safe downcasts and `mulDiv`; break the vault inflation attack | 8–10 |
 | 07 | [Traces and reentrancy](./course/07-traces-and-reentrancy.md) | Prove invariants over every call sequence; model reentrancy, read-only reentrancy and slippage | 8–10 |
+| 07b | [The theory of verification](./course/07b-verification-theory.md) | Tell safety from liveness, prove refinement, compare runs, judge what each kind of tool can claim, test a specification | 6–8 |
 | 08 | [Real incidents, formally](./course/08-real-incidents.md) | Rebuild The DAO, Parity, BeautyChain, Hundred Finance, Curve/Vyper, Balancer V2 and Cetus, each with a kernel-checked PoC and a fix theorem | 6–8 |
 | 09 | [The real ecosystem](./course/09-real-ecosystem.md) | Place EVMYulLean, Verity, Solidus, Blanc/Jaune, EquiVM and Aeneas; read a trust base; use Lean in a time-boxed audit | 4–6 |
 | 10 | [Capstone: a lending pool](./course/10-capstone.md) | Specify, verify and attack a lending pool on your own | 10+ |
+
+Modules marked **b** are deep dives. The core path 01–10 does not depend on them, so you can skip them on a first pass.
 
 Appendices: [A · Tactic cheat sheet](./course/A-tactic-cheatsheet.md) · [B · Report template](./course/B-report-template.md) · [C · Glossary](./course/C-glossary.md)
 
@@ -49,7 +55,8 @@ Every module has **theory** explained from zero, **worked examples** that compil
 
 ## What is inside
 
-- **67 graded exercises** in modules 01–08, five engineering exercises in 09, and an open-ended capstone.
+- **99 graded exercises**: 67 in modules 01–08 and 32 in the deep dives, plus five engineering exercises in 09 and an open-ended capstone.
+- **Four deep dives into the theory** (01b, 02b, 04b, 07b): Lean's syntax, its type theory, program logic, and the theory of verification. Every rule is itself a theorem checked in this repository, from the soundness of Hoare's loop rule to the safety/liveness decomposition.
 - **Seven real incidents** modeled in Lean, from The DAO (2016) to Cetus (2025): what happened (sourced, with confidence tags), the mechanism in one sentence, the smallest model, an `∃` proof of concept and a `∀` fix theorem.
 - **A whole-repository axiom audit** that lists every theorem that trusts anything beyond Lean's three standard axioms. Two do, on purpose: they use `bv_decide`, and the course explains why that matters.
 - **No Mathlib.** Core Lean 4 only, so the project builds in minutes, not hours.
