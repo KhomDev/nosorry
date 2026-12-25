@@ -36,4 +36,4 @@ This repo contains deliberately vulnerable **model** code. If you believe you ha
 
 ## License
 
-By contributing, you agree that your contributions, code and text, are licensed under the MIT + NO CLAUDE License (MITNC-1.0), as given in [LICENSE](./LICENSE) and [LICENSE-CONTENT](./LICENSE-CONTENT).
+By contributing, you agree that your contributions, code and text, are licensed under the MIT + No Capture License (MITNC-1.1), as given in [LICENSE](./LICENSE) and [LICENSE-CONTENT](./LICENSE-CONTENT).
