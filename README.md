@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/KhomDev/nosorry/actions/workflows/ci.yml"><img src="https://github.com/KhomDev/nosorry/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-blue" alt="License: MITNC-1.0"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.1-blue" alt="License: MITNC-1.1"></a>
   <img src="https://img.shields.io/badge/Lean-v4.37.1-informative" alt="Lean v4.37.1">
 </p>
 
@@ -103,9 +103,9 @@ Finished the capstone? Open an issue with a link to your repository.
 
 ## License
 
-Code and course text are both under the **MIT + NO CLAUDE License (MITNC-1.0)**: [LICENSE](./LICENSE) for the code, [LICENSE-CONTENT](./LICENSE-CONTENT) for the text. The two files have the same terms.
+Code and course text are both under the **MIT + No Capture License (MITNC-1.1)**: [LICENSE](./LICENSE) for the code, [LICENSE-CONTENT](./LICENSE-CONTENT) for the text. The two files have the same terms.
 
-You may use, change, share and sell the work if you keep the copyright and license notices. The license grants no rights to Anthropic, PBC, its affiliates or the systems they operate for their own benefit; Section 2 has the exact definition. This summary is not the license: the license files are what counts.
+You may use, change, share and sell the work if you keep the copyright and license notices. The license grants no rights to an AI developer that trains on public works and then restricts lawful research on its public model, or limits a frontier model to selected partners; Section 2 has the exact definition and the exceptions. This summary is not the license: the license files are what counts.
 
 ## Disclaimer
 
